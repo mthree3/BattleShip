@@ -127,8 +127,6 @@ Example of the in-game display:
 ### Project Structure
 
 ```markdown
-## Project Structure
-```text
 battleship/
 ├── src/          Java source files
 ├── scripts/      helper scripts (stats.sh — planned)
