@@ -85,12 +85,14 @@ make clean         # delete compiled files
 
 ### Playing
 
+```markdown
+## Playing
 1. Each player places five ships by entering an orientation (`H` or `V`), a starting row (`A`-`J`), and a starting column (`1`-`10`).
 2. Players take turns entering a row and column to fire at the opponent's grid.
 3. The first player to sink all five enemy ships wins.
 
 | Ship | Length |
-|---|---|
+| :--- | :---: |
 | Carrier | 5 |
 | Battleship | 4 |
 | Destroyer | 3 |
@@ -100,7 +102,7 @@ make clean         # delete compiled files
 Board symbols:
 
 | Symbol | Meaning |
-|---|---|
+| :--- | :--- |
 | `.` | Empty water |
 | `C` `B` `D` `S` `P` | Carrier, Battleship, Destroyer, Submarine, Patrol Boat |
 | `X` | Hit |
@@ -108,7 +110,7 @@ Board symbols:
 
 Example of the in-game display:
 
-```
+```text
       Target Board:                        Ocean Board:
 
    1 2 3 4 5 6 7 8 9 10                 1 2 3 4 5 6 7 8 9 10
@@ -122,8 +124,6 @@ Example of the in-game display:
  H . . . O . . . . . .                H . . . . . . . . . .
  I . . . . . . . . . .                I . . . . . . . . P P
  J . . . . . . . . . .                J . . . . . . . . . .
-```
-
 ## Project Structure
 
 ```
