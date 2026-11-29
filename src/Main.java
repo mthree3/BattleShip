@@ -1,7 +1,7 @@
 // Entry point for selecting game mode and starting BattleShip.
 public class Main {
     public static void main(String[] args) {
-        int mode = promptMode();
+        int mode = resolveMode(args);
 
         String player1Name = promptName("Enter Player 1 name: ", "Player 1");
         String player2Name = "Computer";
@@ -12,6 +12,25 @@ public class Main {
 
         Game game = new Game(mode, player1Name, player2Name);
         game.start();
+    }
+
+    // Checks command-line flags first, falling back to the interactive menu if needed.
+    private static int resolveMode(String[] args) {
+        if (args == null || args.length == 0) {
+            return promptMode();
+        }
+
+        for (String arg : args) {
+            if ("--ai".equals(arg)) {
+                return Game.MODE_SINGLE_PLAYER;
+            }
+            if ("--2p".equals(arg)) {
+                return Game.MODE_TWO_PLAYER;
+            }
+        }
+
+        IO.println("Unrecognized option. Falling back to mode menu.\n");
+        return promptMode();
     }
 
     // Prompts the user to choose between Single Player (1) and Pass-and-Play 2 Player (2).

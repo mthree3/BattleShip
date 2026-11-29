@@ -8,4 +8,4 @@ OUT_DIR="$SCRIPT_DIR/out"
 
 mkdir -p "$OUT_DIR"
 javac -d "$OUT_DIR" "$SRC_DIR"/*.java
-java -cp "$OUT_DIR" Main
+java -cp "$OUT_DIR" Main "$@"
