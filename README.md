@@ -85,12 +85,9 @@ make clean         # delete compiled files
 
 ### Playing
 
-```markdown
-## Playing
-1. Each player places five ships by entering an orientation (`H` or `V`), a starting row (`A`-`J`), and a starting column (`1`-`10`).
-2. Players take turns entering a row and column to fire at the opponent's grid.
-3. The first player to sink all five enemy ships wins.
-```
+- **Each player places five ships by entering an orientation (`H` or `V`), a starting row (`A`-`J`), and a starting column (`1`-`10`).
+- **Players take turns entering a row and column to fire at the opponent's grid.
+- **The first player to sink all five enemy ships wins.
 
 | Ship | Length |
 | :--- | :---: |
@@ -127,17 +124,19 @@ Example of the in-game display:
  J . . . . . . . . . .                J . . . . . . . . . .
 
 ```
-Project Structure
+### Project Structure
 
+```markdown
+## Project Structure
+```text
 battleship/
 ├── src/          Java source files
-├── scripts/      helper scripts (stats.sh)
-├── data/         scores.csv
+├── scripts/      helper scripts (stats.sh — planned)
+├── data/         scores.csv (planned)
 ├── run.sh        build and launch script
 ├── Makefile      build, run, and clean targets
 └── README.md
 ```
-
 ## Roadmap
 
 Features planned after the MVP works:
