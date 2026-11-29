@@ -58,6 +58,7 @@ cd battleship
 java -version      # should report 25 or higher
 chmod +x run.sh
 ```
+Windows users: Run ./run.sh and make commands inside Git Bash or WSL, or compile and launch directly with javac -d out src/*.java and java -cp out Main.
 
 ## Usage
 
