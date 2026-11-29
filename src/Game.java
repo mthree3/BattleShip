@@ -1,67 +1,98 @@
-// Orchestrates Battleship setup, turn alternation, shot resolution, and win detection.
+// Orchestrates Battleship setup, mode selection, turn alternation, shot resolution, and win detection.
 public class Game {
-    private final Player human;
-    private final Player computer;
+    public static final int MODE_SINGLE_PLAYER = 1;
+    public static final int MODE_TWO_PLAYER = 2;
 
-    // Creates a game between a human player and a computer opponent.
-    public Game(String humanName) {
-        this.human = new HumanPlayer(humanName);
-        this.computer = new ComputerPlayer("Computer");
+    private final Player player1;
+    private final Player player2;
+    private final boolean twoPlayerMode;
+
+    // Creates a game in single-player mode (vs. Computer) or pass-and-play 2-player mode.
+    public Game(int mode, String player1Name, String player2Name) {
+        this.twoPlayerMode = (mode == MODE_TWO_PLAYER);
+        this.player1 = new HumanPlayer(player1Name);
+
+        if (twoPlayerMode) {
+            this.player2 = new HumanPlayer(player2Name);
+        } else {
+            this.player2 = new ComputerPlayer("Computer");
+        }
     }
 
     // Runs the full match from fleet placement through victory.
     public void start() {
-        IO.println("Welcome to BattleShip!");
+        IO.println("\nWelcome to BattleShip!");
 
-        // Phase 1: Both players place their fleets on their own ocean boards.
-        human.placeFleet();
-        computer.placeFleet();
+        // Phase 1: Players place their fleets. In 2-player mode, pause between turns to avoid screen peeking.
+        player1.placeFleet();
+        if (twoPlayerMode) {
+            pauseForPass(player2.getName());
+        }
+        player2.placeFleet();
 
-        boolean humanTurn = true;
+        boolean player1Turn = true;
 
         // Phase 2: Alternate turns until all ships of one player are sunk.
         while (true) {
-            if (humanTurn) {
-                takeHumanTurn();
-                if (computer.getBoard().allShipsSunk()) {
-                    IO.println("\nCongratulations, " + human.getName() + "! You sank the entire enemy fleet and won!");
+            if (player1Turn) {
+                takeHumanTurn(player1, player2);
+                if (player2.getBoard().allShipsSunk()) {
+                    IO.println("\nCongratulations, " + player1.getName() + "! You sank the entire enemy fleet and won!");
                     break;
                 }
             } else {
-                takeComputerTurn();
-                if (human.getBoard().allShipsSunk()) {
-                    IO.println("\nGame over! " + computer.getName() + " sank your entire fleet.");
+                if (twoPlayerMode) {
+                    pauseForPass(player2.getName());
+                    takeHumanTurn(player2, player1);
+                } else {
+                    takeComputerTurn();
+                }
+
+                if (player1.getBoard().allShipsSunk()) {
+                    IO.println("\nCongratulations, " + player2.getName() + "! You sank the entire enemy fleet and won!");
                     break;
                 }
             }
 
-            humanTurn = !humanTurn;
+            if (twoPlayerMode && player1Turn) {
+                pauseForPass(player2.getName());
+            } else if (twoPlayerMode && !player1Turn) {
+                pauseForPass(player1.getName());
+            }
+
+            player1Turn = !player1Turn;
         }
     }
 
-    // Displays the human's boards, reads a shot, applies it to the computer's board, and reports the result.
-    private void takeHumanTurn() {
-        human.getBoard().displayMenu(human.getName());
-        IO.println(human.getName() + "'s turn to fire!");
+    // Executes a turn for any human player firing at the given opponent.
+    private void takeHumanTurn(Player shooter, Player opponent) {
+        shooter.getBoard().displayMenu(shooter.getName());
+        IO.println(shooter.getName() + "'s turn to fire!");
 
-        int[] coords = human.chooseShot(human.getBoard());
+        int[] coords = shooter.chooseShot(shooter.getBoard());
         int row = coords[0];
         int col = coords[1];
 
-        String result = human.getBoard().fireAt(computer.getBoard(), row, col);
-        printShotResult(human.getName(), row, col, result);
+        String result = shooter.getBoard().fireAt(opponent.getBoard(), row, col);
+        printShotResult(shooter.getName(), row, col, result);
     }
 
-    // Selects the computer's shot, applies it to the human's board, and reports the result.
+    // Selects the computer's shot, applies it to player 1's board, and reports the result.
     private void takeComputerTurn() {
-        IO.println("\n" + computer.getName() + "'s turn...");
+        IO.println("\n" + player2.getName() + "'s turn...");
 
-        int[] coords = computer.chooseShot(computer.getBoard());
+        int[] coords = player2.chooseShot(player2.getBoard());
         int row = coords[0];
         int col = coords[1];
 
-        String result = computer.getBoard().fireAt(human.getBoard(), row, col);
-        printShotResult(computer.getName(), row, col, result);
+        String result = player2.getBoard().fireAt(player1.getBoard(), row, col);
+        printShotResult(player2.getName(), row, col, result);
+    }
+
+    // Pauses in pass-and-play mode so players can hand off the device without seeing each other's boards.
+    private void pauseForPass(String nextPlayerName) {
+        IO.println("\nPass the device to " + nextPlayerName + ".");
+        IO.readln("Press Enter when ready...");
     }
 
     // Formats and prints human-readable feedback for a shot at (row, col).
