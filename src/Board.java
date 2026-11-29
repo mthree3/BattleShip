@@ -1,23 +1,27 @@
 public class Board {
     // Declaring the board variables
-    private static final int ROWS = 10;
-    private static final int COLS = 10;
-    private static final char EMPTY = '.';
+    public static final int ROWS = 10;
+    public static final int COLS = 10;
+    public static final char EMPTY = '.';
 
     // Hit and miss values
-    private static final char HIT = 'X';
-    private static final char MISS = 'O';
+    public static final char HIT = 'X';
+    public static final char MISS = 'O';
 
     // Declaring the ships
-    private static final char CARRIER = 'C';
-    private static final char BATTLESHIP = 'B';
-    private static final char DESTROYER = 'D';
-    private static final char SUBMARINE = 'S';
-    private static final char PATROL = 'P';
-    private static final char[] SHIPS = {CARRIER, BATTLESHIP, DESTROYER, SUBMARINE, PATROL};
+    public static final char CARRIER = 'C';
+    public static final char BATTLESHIP = 'B';
+    public static final char DESTROYER = 'D';
+    public static final char SUBMARINE = 'S';
+    public static final char PATROL = 'P';
+    public static final char[] SHIPS = {CARRIER, BATTLESHIP, DESTROYER, SUBMARINE, PATROL};
 
     private final char[][] ocean = new char[ROWS][COLS]; 
     private final char[][] target = new char[ROWS][COLS];
+
+    public char getTargetCell(int row, int col) {
+        return target[row][col];
+    }
     
     public Board() {
         for (int r = 0; r < ROWS; r++) {
@@ -29,7 +33,7 @@ public class Board {
     }
 
     // Helper method to get the length of each ship
-    private int getShipLength(char ship) {
+    public static int getShipLength(char ship) {
         return switch (ship) {
             case CARRIER -> 5;
             case BATTLESHIP -> 4;
@@ -40,7 +44,7 @@ public class Board {
     }
 
     // Helper method to get the name of each ship
-    private static String getShipName(char ship) {
+    public static String getShipName(char ship) {
         return switch (ship) {
             case CARRIER -> "Carrier";
             case BATTLESHIP -> "Battleship";
