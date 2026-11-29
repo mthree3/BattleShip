@@ -90,6 +90,7 @@ make clean         # delete compiled files
 1. Each player places five ships by entering an orientation (`H` or `V`), a starting row (`A`-`J`), and a starting column (`1`-`10`).
 2. Players take turns entering a row and column to fire at the opponent's grid.
 3. The first player to sink all five enemy ships wins.
+```
 
 | Ship | Length |
 | :--- | :---: |
@@ -124,9 +125,10 @@ Example of the in-game display:
  H . . . O . . . . . .                H . . . . . . . . . .
  I . . . . . . . . . .                I . . . . . . . . P P
  J . . . . . . . . . .                J . . . . . . . . . .
-## Project Structure
 
 ```
+Project Structure
+
 battleship/
 ├── src/          Java source files
 ├── scripts/      helper scripts (stats.sh)
