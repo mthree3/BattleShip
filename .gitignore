@@ -1,1 +1,7 @@
+# Compiled Java classes and build output
+out/
+*.class
 
+# macOS and editor metadata
+.DS_Store
+.vscode/
