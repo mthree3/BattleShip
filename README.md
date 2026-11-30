@@ -1,7 +1,5 @@
 # BattleShip
 
-# BattleShip
-
 A terminal-based Java Battleship game you can play against a computer opponent or a friend at the same keyboard.
 
 ## The Problem
