@@ -53,7 +53,7 @@ flowchart LR
 You need JDK 25 or newer and `git`. `make` is optional.
 
 ```bash
-git clone https://github.com/mthree3/battleship
+git clone https://github.com/mthree3/BattleShip
 cd battleship
 java -version      # should report 25 or higher
 chmod +x run.sh
